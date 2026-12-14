@@ -1,0 +1,72 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#a43927;--ink:#211f1b;--gold:#b38c23;--blue:#395d83;--muted:#635e55;--line:#ddd6c7;--paper:#fcfaf5}
+body{color:var(--ink);width:210mm;background:var(--paper);font:12.1pt/1.52 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,.foot{display:flex;align-items:center}
+header{background:#1b1a17;color:#f7f1e6;padding:0 31pt;border-bottom:2pt solid var(--gold);height:50pt}
+header em{color:#dfb624;font:20pt Georgia;letter-spacing:.1em}
+header span{margin-left:13pt;padding-left:13pt;border-left:1pt solid #716344;font-size:12.4pt}
+time{margin-left:auto;font:12.2pt Georgia;letter-spacing:.07em}
+
+.paper{display:flex;flex-direction:column;min-height:296mm;padding-bottom:18pt}
+main{margin:0 29pt}
+h1{font:700 23.8pt/1.36 "Songti SC",serif;margin:14pt 0 5pt;letter-spacing:.25pt}
+.lead{font-size:12.5pt;line-height:1.55;color:#413a31}
+.lead strong{color:var(--red)}
+.key{display:flex;align-items:center;gap:14pt;margin:12pt 0 9pt;font-size:10.7pt;color:#645f53}
+.key b{margin-right:4pt}
+.key span:last-child{margin-left:auto}
+.grid{display:grid;grid-template-columns:34pt 128pt 67pt minmax(0,1fr);align-items:center;border-bottom:.7pt solid var(--line);min-height:50pt;padding:5pt 0}
+.grid.titles{background:#ece7da;color:#5a503d;font-size:10.4pt;font-weight:600;min-height:25pt;padding:4pt 0;border-bottom:1pt solid #cec2a9}
+.grid.titles div:first-child{text-align:center}
+.number{color:#9e402d;font:normal 13.5pt Georgia;text-align:center}
+.title{font-weight:630;font-size:11.95pt;line-height:1.35;letter-spacing:-.15pt}
+.prio{display:block;margin-top:3pt;font-size:10pt;line-height:1.2;font-weight:480;letter-spacing:0}
+.prio small{font:inherit;color:#807766}
+.prio i{font-style:normal;color:#9d9483;margin:0 4pt}
+.p0{color:#a03824}.p1{color:#886313}.p2{color:#52677e}
+.decision{font-size:10.7pt;font-weight:600;text-align:center;justify-self:start;padding:2.2pt 6.2pt;min-width:48pt;border-radius:3.5pt;line-height:1.45}
+.yes{background:#e7f0e9;color:#30654b}.step{color:#345b7f;background:#e7eef5}.verify{color:#875c0b;background:#f7ecd0}.later{color:#655e57;background:#ece8e2}
+.reason{font-size:11.45pt;line-height:1.49;color:#35312d;letter-spacing:-.06pt;padding-right:2pt}
+.bottom{background:#f4eee0;border-left:2.5pt solid var(--gold);padding:7pt 10pt;margin-top:11pt;font-size:11pt;line-height:1.5}
+.bottom b{color:#815e0a}
+footer{margin:auto 29pt 0}
+.foot{justify-content:space-between;color:#756c5b;font-size:10pt;padding-top:9pt}
+a{color:#775d12;text-decoration:none}
+.grid.titles div:first-child,.number{padding-right:5pt}.lead{font-size:12.3pt}.foot{font-size:10.3pt}.prio{font-size:10.5pt}
+*{overflow-wrap:anywhere}
+.paper{min-height:296mm}
+.grid>*{min-width:0}
+.grid.titles,.grid.item{column-gap:2pt}
+.key,.foot{flex-wrap:wrap;row-gap:4pt}
+.foot{gap:6pt}
+.key span:last-child{margin-left:0}
+.key span.explain{margin-left:auto}
+.foot span:last-child{white-space:nowrap}
+.grid.item{min-height:var(--row-height,50pt)}
+.grid.item.no-tag,.grid.titles.no-tag{grid-template-columns:34pt 152pt minmax(0,1fr)}
+.stories{display:grid;gap:10pt;margin-top:14pt}
+.story{display:flex;flex-direction:column;justify-content:center;background:#fffefa;border:1pt solid var(--line);border-radius:6pt;padding:12pt 15pt}
+.story h2{display:flex;align-items:center;gap:10pt;font-size:15pt;line-height:1.42}
+.story h2 .number{font-size:15pt;border-right:1pt solid var(--line);padding-right:10pt}
+.story .decision{margin-left:auto;flex-shrink:0}
+.story p{font-size:13pt;line-height:1.65;margin-top:6pt}
+.stories.short{gap:15pt}
+.short .story{padding:17pt}
+.short .story p{font-size:14pt;line-height:1.75}
+.metrics{display:flex;margin:14pt 0;padding:10pt 0;border-block:1pt solid var(--line)}
+.metrics div{flex:1;text-align:center;font-size:11pt;color:var(--muted)}
+.metrics div+div{border-left:1pt solid var(--line)}
+.metrics b{display:block;color:var(--blue);font:600 20pt/1.3 Georgia,"PingFang SC",sans-serif}
+.tight .grid.item{padding:3pt 0;min-height:42pt}
+.tight .reason,.tight .title{font-size:11.1pt;line-height:1.4}
+.tight .stories{gap:6pt}
+.tight .story{padding:8pt 12pt}
+.tight .story p{font-size:12pt;line-height:1.45;margin-top:4pt}
+.tight .bottom,.tight h1,.tight .key{margin-top:8pt}
+.dense .reason,.dense .title{font-size:10.6pt;line-height:1.34}
+.dense .grid.item{min-height:34pt}
+.dense .story p{font-size:11.2pt}
+.dense .story h2{font-size:13pt}
+.dense .metrics{margin:7pt 0;padding:5pt 0}
+.dense .lead{font-size:11.5pt}
