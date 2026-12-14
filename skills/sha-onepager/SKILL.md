@@ -1,9 +1,9 @@
 ---
-name: kukai-onepager
-description: 在《空海传》、KŪKAI 或 KOL 项目语境下，用户要求“形成一页纸”“做成一页简报”“逐条评审汇总”或适合发群的图片时，按空海工作台风格生成可打印的 A4 PDF 与高清 PNG。也可显式指定用于其他项目。纯文字问答和绘画请求不用此模板。
+name: sha-onepager
+description: 用户要求把项目进展、周报、会议纪要或评审意见整理成一页纸简报或逐项评审表时使用。支持中文排版，输出可打印的 A4 PDF 和适合分享的高清 PNG。纯文字问答和绘画请求不使用此模板。
 ---
 
-# 空海一页纸
+# 一页纸简报 · Sha Onepager
 
 优先使用用户指定的内容、选区和已核对的结论。保持中文简洁，首句给出判断。用户指定若干建议时按原序逐条保留，每项写清意见和依据；不拿其他进展替代。区分已验证事实和建议，缺失信息标待核实。不要为排版重做无关调查或调用 AI 绘图。发群版用汇总数据，隐去账号、密钥和内部路径。
 
@@ -24,9 +24,9 @@ description: 在《空海传》、KŪKAI 或 KOL 项目语境下，用户要求�
 }
 ```
 
-- 必填 title、date、items。条目必填 title、text。date 按资料日期或当地生成日期填写。可选 brand 更换顶栏项目名，category 更换页脚。sources 可加 url 指向经核实的公开或获准链接。
+- 必填 title、date、items。条目必填 title、text。date 按资料日期或当地生成日期填写。可选 brand 设置顶栏项目名，留空时仅显示 ONE PAGER 和日期，category 更换页脚。sources 可加 url 指向经核实的公开或获准链接。
 - list 的 old、priority 只在确有优先级时使用，值为 P0、P1、P2。总数自动计算。十条版每条正文建议 40–48 字，标签不超过四字。brief 用 2–6 条，无需 columns 或优先级，可加 metrics 数组，每项如 {"label":"已通过","value":"3 项"}。
-- 运行本 Skill 目录下的脚本。第二个参数是新文件前缀，不含扩展名。默认用本机 Chrome 和 Playwright 离线排版，依赖 Node.js、Poppler 的 pdfinfo 和 pdftoppm。脚本会尝试使用 Codex 配套运行环境，也可指定 KUKAI_CHROME。
+- 运行本 Skill 目录下的脚本。第二个参数是新文件前缀，不含扩展名。默认用本机 Chrome 和 Playwright 离线排版，依赖 Node.js、Poppler 的 pdfinfo 和 pdftoppm。脚本会尝试使用 Codex 配套运行环境，也可指定 SHA_ONEPAGER_CHROME。
 
 ```sh
 node "<技能目录>/scripts/render.cjs" "<输入.json>" "<输出目录>/<标题>-<日期>"

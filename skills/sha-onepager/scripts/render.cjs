@@ -6,7 +6,7 @@ const {execFileSync} = require('node:child_process');
 const deps = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies');
 const {chromium} = require(require.resolve('playwright', {paths:[__dirname,path.join(deps,'node')]}));
 const env = {...process.env, LC_ALL:'C', PATH:[path.join(deps,'bin/override'),path.join(deps,'python/bin'),process.env.PATH].join(path.delimiter)};
-const css = fs.readFileSync(path.join(__dirname,'../assets/kukai.css'),'utf8');
+const css = fs.readFileSync(path.join(__dirname,'../assets/onepager.css'),'utf8');
 function check(ok,msg) { if (!ok) throw Error(msg); }
 function esc(s) {
   check(typeof s==='string','内容字段应为字符串');
@@ -55,7 +55,7 @@ function pageHTML(d) {
     return '<a href="'+esc(u.href)+'">'+esc(r.label)+'</a>';
   }).join('　/　');
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>'+css+'</style></head><body><div class="paper">'+
-    '<header><em>KŪKAI</em><span>'+esc(d.brand||'空海传 · KOL 邀约管理系统')+'</span><time>'+esc(d.date)+'</time></header>'+
+    '<header><em>ONE PAGER</em>'+(text(d.brand)?'<span>'+esc(d.brand)+'</span>':'')+'<time>'+esc(d.date)+'</time></header>'+
     '<main><h1>'+esc(d.title)+'</h1>'+(d.focus||d.summary?'<p class="lead"><strong>'+esc(d.focus||'')+'</strong>'+esc(d.summary||'')+'</p>':'')+
     metrics+details+(d.next?'<div class="bottom"><b>'+esc(d.nextTitle||'下一步')+'　</b>'+esc(d.next)+'</div>':'')+
     '</main><footer><div class="foot"><span>'+(refs?'依据　'+refs:'')+'</span><span>'+esc(d.category||'项目简报')+'　01 / 01</span></div></footer></div></body></html>';
@@ -68,13 +68,13 @@ async function render(){
   const file=path.resolve(stem);
   const exts=['pdf','png'];
   for(const e of exts)check(!fs.existsSync(file+'.'+e),'文件已存在，请改用新文件名');
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kukai-sheet-'));
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sha-onepager-'));
   const pdf=path.join(tmp,'page.pdf');
   const png=path.join(tmp,'page.png');
   let browser;
   try {
     const chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-    browser=await chromium.launch({headless:true,executablePath:process.env.KUKAI_CHROME||(fs.existsSync(chrome)?chrome:undefined)});
+    browser=await chromium.launch({headless:true,executablePath:process.env.SHA_ONEPAGER_CHROME||(fs.existsSync(chrome)?chrome:undefined)});
     const page=await browser.newPage({viewport:{width:794,height:1123}});
     await page.route('**/*',r=>r.abort());
     await page.emulateMedia({media:'print'});

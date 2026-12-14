@@ -1,4 +1,0 @@
-interface:
-  display_name: "空海一页纸"
-  short_description: "按空海工作台风格生成中文一页简报或逐项评审表，导出 PDF 和高清图片"
-  default_prompt: "用 $kukai-onepager 把上面的内容形成一页纸，逐条保留指定事项，输出 A4 PDF 和高清 PNG。"

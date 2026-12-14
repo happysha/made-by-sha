@@ -32,7 +32,7 @@ def main():
             stream = DecodedStreamObject()
             stream.set_data(fixed)
             obj[NameObject('/ToUnicode')] = writer._add_object(stream)
-    writer.add_metadata({'/Title': (pdf.metadata.title if pdf.metadata else None) or 'KŪKAI'})
+    writer.add_metadata({'/Title': (pdf.metadata.title if pdf.metadata else None) or 'One Pager'})
     out = filename.with_suffix('.fixed.pdf')
     writer.write(out)
     if len(PdfReader(out).pages) != 1:
