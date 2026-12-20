@@ -33,3 +33,27 @@ node skills/sha-onepager/scripts/render.cjs examples/review.json output/review
 把示例 JSON 换成自己的内容。输出前缀不含扩展名。脚本拒绝覆盖已有结果，重新生成时请换一个文件名。内容过多时先压缩文字，程序会保留全部条目，无法在一页内排下时会提示调整。
 
 [查看完整字段说明](skills/sha-onepager/SKILL.md)
+
+## 02　课程终稿五件套 · Sha Course Export
+
+把课件、课堂录音或转写整理成一篇第一人称图文长文，再把后续应用单独写成执行方案。课程目录的 `Export/` 里有五类成果。
+
+| 内容 | 格式 |
+| --- | --- |
+| 课堂图文笔记、后续执行方案 | 各一份 Word、PDF 和 Markdown |
+| 课程全景长图 | 连续竖版 PNG |
+| 课程总结图、执行方案全景图 | 各一张 A4 竖版 PNG，另附单页打印 PDF |
+
+把 [sha-course-export](skills/sha-course-export) 整个文件夹放入个人技能目录，例如 `~/.codex/skills/`。新开对话，附上材料或指定可访问的课程文件夹。
+
+> 用 $sha-course-export 整理这门课的五项终稿，执行方案结合我们读书会的每周共读安排。
+
+> 用 $sha-course-export 只更新执行方案和对应的 A4 图，保留其他文件。
+
+技能提供跨对话可复用的整理规则和[版式规范](skills/sha-course-export/references/layout.md)。文档与图片由 AI 结合当前环境的工具制作。默认保留原件、模板和 SOP，清理旧版需单独授权。
+
+安装 Pillow 和 pypdf 后，可用 Python 3.9 或更高版本运行只读结构检查。内容覆盖、讲解对应和版面仍需核实。
+
+```sh
+python3 skills/sha-course-export/scripts/check_export.py "/path/to/course/Export"
+```
