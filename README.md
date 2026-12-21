@@ -2,6 +2,8 @@
 
 把日常工作中的好方法，变成人人可用的 AI 技能。
 
+[浏览沙出品网站](https://happysha.github.io/made-by-sha/) · [一页纸简报](https://happysha.github.io/made-by-sha/onepager/) · [课程终稿五件套](https://happysha.github.io/made-by-sha/course-export/)
+
 ## 01　一页纸简报 · Sha Onepager
 
 把一段项目进展或一组评审建议整理为一张适合发群的高清 PNG 和一页 A4 PDF。模板在本机排版，不调用 AI 绘图服务。用 AI 提炼内容仍会消耗模型用量。
@@ -57,3 +59,7 @@ node skills/sha-onepager/scripts/render.cjs examples/review.json output/review
 ```sh
 python3 skills/sha-course-export/scripts/check_export.py "/path/to/course/Export"
 ```
+
+## 网站维护
+
+GitHub Pages 从 `main` 的 `/docs` 发布。修改技能后，在仓库根目录运行 `python3 tools/package_skills.py` 重建两个独立下载包，将变更的 ZIP 和技能文件一起提交。若技能文件有增减，先审阅打包清单。网页只使用公开示例或虚构内容。

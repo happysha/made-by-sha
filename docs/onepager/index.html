@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一页纸简报｜沙出品 · Made by Sha</title><meta name="description" content="把会议纪要、项目周报和评审意见整理成一页。重点、依据和下一步，打开就能看见。">
+<meta name="theme-color" content="#f8f6ee"><link rel="canonical" href="https://happysha.github.io/made-by-sha/onepager/">
+<meta property="og:title" content="一页纸简报｜沙出品 · Made by Sha"><meta property="og:description" content="把会议纪要、项目周报和评审意见整理成一页。重点、依据和下一步，打开就能看见。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://happysha.github.io/made-by-sha/onepager/">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body><a class="skip" href="#main">跳到内容</a>
+<header><div class="wrap row"><a href="../" class="logo"><b>沙</b><span>沙出品<small>MADE BY SHA</small></span></a>
+<nav><a aria-current="page" href="../onepager/">一页纸简报</a><a  href="../course-export/">课程五件套</a><a class="gh" href="https://github.com/happysha/made-by-sha">GitHub ↗</a></nav></div></header>
+<main class="wrap" id="main"><section class="hero detail"><div><a class="kicker" href="../#skills">←　技能目录　 /　 01</a><h1>一页纸简报</h1>
+<p>把会议纪要、项目周报和评审意见整理成一页。重点、依据和下一步，打开就能看见。</p><p class="hint">输出适合手机查看的 PNG 和单页 A4 PDF。</p><div class="buttons"><a class="btn" href="../downloads/sha-onepager.zip" download>下载技能 ZIP　↓</a><a class="plain" href="#examples">看示例</a></div></div>
+<div><div class="art art0"><div class="behind"></div><img src="../assets/brief.png" alt="读书会筹备简报预览" width="1838" height="2600"><div class="seal">A4</div></div><div class="tag detailtag">项目进展 · 会议纪要 · 逐项评审</div></div></section>
+<section id="examples" class="lined switch"><h2>看看整理后的效果</h2><div class="choices" hidden><button type="button" data-index="0" aria-pressed="true">项目周报</button><button type="button" data-index="1" aria-pressed="false">逐项评审</button></div><article class="demo" data-panel><a class="example" href="../assets/brief.png"><img src="../assets/brief.png" alt="筹备进展完整虚构样例，打开可放大" width="1838" height="2600"></a>
+<div><div class="tag">山海书社　/　虚构示例</div><h3>场地还没定，先让大家看到这件事。</h3><p>把 36 份报名、2 处候选场地和 3 篇共读篇目放在一起。已完成的事简写，待确认的事写明核对时间和条件。</p>
+<div class="buttons"><a class="plain" href="../assets/brief.png">查看大图 ↗</a><a class="plain" href="../assets/brief.pdf">打开 PDF ↗</a></div></div></article><article class="demo" data-panel><a class="example" href="../assets/review.png"><img src="../assets/review.png" alt="评审意见完整虚构样例，打开可放大" width="1838" height="2600"></a>
+<div><div class="tag">山海书社　/　虚构示例</div><h3>每条建议都能查到处理依据。</h3><p>沿用提案顺序，保留原优先级与建议优先级。读者可以直接看出哪些建议已采纳，哪些还要核实。</p>
+<div class="buttons"><a class="plain" href="../assets/review.png">查看大图 ↗</a><a class="plain" href="../assets/review.pdf">打开 PDF ↗</a></div></div></article></section><section id="install" class="lined"><div class="subhead"><span class="kicker">QUICK START</span><h2>在 Codex 中使用</h2></div>
+<div class="steps"><article><b>01</b><h3>下载并解压</h3><p>下载要用的技能包，解压后保留含有 <code>SKILL.md</code> 的完整文件夹。</p></article>
+<article><b>02</b><h3>放进技能目录</h3><p>将整个文件夹放入 <code>~/.codex/skills/</code>。已有同名版本时，先备份并比对差异。</p></article>
+<article><b>03</b><h3>新开对话</h3><p>附上材料，粘贴技能页的提示词，按自己的场景修改。生成后核对数字、来源和版面。</p></article></div></section><aside><strong>运行环境</strong><p>本地排版需要 Node.js、Playwright、Chrome 或 Chromium、中文字体，以及 Poppler 的 pdfinfo 和 pdftoppm。下载包只含技能及模板，运行依赖需要另行准备。</p><a class="plain" href="https://github.com/happysha/made-by-sha">查看仓库说明 ↗</a></aside><section id="prompts" class="lined switch"><h2>复制提示词</h2><div class="choices" hidden><button type="button" data-index="0" aria-pressed="true">项目周报</button><button type="button" data-index="1" aria-pressed="false">逐项评审</button></div><article class="prompt" data-panel><p>用 $sha-onepager 把我提供的项目进展做成一页周报。先写最重要的结论，列出已完成、待确认和下一步。保留负责人和时间，缺少的信息标为待确认。输出高清 PNG 和单页 A4 PDF。</p><button class="btn" type="button" data-copy hidden>复制提示词</button><span role="status"></span></article><article class="prompt" data-panel><p>用 $sha-onepager 把这组评审建议整理成逐项评审表。保留原顺序、原建议和已有优先级，逐条写清意见、依据和下一步，不补造结论。输出 PNG 与 A4 PDF。</p><button class="btn" type="button" data-copy hidden>复制提示词</button><span role="status"></span></article></section><section class="lined ending"><h2>版本记录</h2><p>提供项目简报与逐项评审两种版式，支持单页检查和高清导出。</p>
+<div class="buttons"><a class="plain" href="https://github.com/happysha/made-by-sha/commits/main/skills/sha-onepager/">完整提交记录 ↗</a><a class="plain" href="https://github.com/happysha/made-by-sha/tree/main/skills/sha-onepager">查看源文件 ↗</a></div></section></main>
+<footer><div class="wrap row"><a href="../">沙出品 <span> / Made by Sha</span></a><a href="https://github.com/happysha/made-by-sha">GitHub 仓库 ↗</a><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
