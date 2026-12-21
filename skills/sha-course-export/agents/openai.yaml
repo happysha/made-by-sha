@@ -1,4 +1,4 @@
 interface:
   display_name: "课程终稿五件套"
-  short_description: "课件与录音逐页对齐，生成图文笔记、执行方案、全景长图及两张 A4 图"
+  short_description: "按课件与录音整理五件套，支持投屏照片校正、案例对照和单页精讲"
   default_prompt: "用 $sha-course-export 把这门课的课件和录音整理成五项终稿，放入课程目录的 Export，保留原件和模板。"
