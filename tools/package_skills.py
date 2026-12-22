@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "docs" / "downloads"
 FILES = {
     "sha-onepager": ["SKILL.md", "agents/openai.yaml", "assets/onepager.css",
-                      "scripts/normalize.py", "scripts/render.cjs"],
+                      "scripts/normalize.py", "scripts/render.cjs", "scripts/release.cjs"],
     "sha-course-export": ["SKILL.md", "agents/openai.yaml", "references/layout.md",
                           "scripts/check_export.py", "scripts/rectify_slide.py"],
 }

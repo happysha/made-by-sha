@@ -21,8 +21,19 @@ function tag(s) {
 }
 function pageHTML(d) {
   const rows=d.items;
+  const header='<header><span>'+esc(text(d.brand)?d.brand:({release:'版本复盘',list:'逐项评审'}[d.layout]||d.category||'项目简报'))+'</span><time>'+esc(d.date)+'</time></header>';
   check(text(d.title)&&text(d.date)&&Array.isArray(rows)&&rows.length,'必须给出 title、date 和非空 items');
-  check(!d.layout||['list','brief'].includes(d.layout),'layout 只支持 list 或 brief');
+  check(!d.layout||['list','brief','release'].includes(d.layout),'layout 只支持 list、brief 或 release');
+  const refs=(d.sources||[]).map(r=>{
+    if(!r.url)return esc(r.label);
+    const u=new URL(r.url);
+    check(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password,'请使用不含凭据的网页链接');
+    return '<a href="'+esc(u.href)+'">'+esc(r.label)+'</a>';
+  }).join('　/　');
+  if(d.layout==='release'){
+    const page=require('./release.cjs')(d,refs,{check,esc,text,header});
+    return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>'+css+'</style><body>'+page+'</body></html>';
+  }
   const tags=rows.some(r=>r.tag), priorities=rows.some(r=>r.priority||r.old);
   const list=d.layout==='list'||priorities||!!d.columns||(!d.layout&&rows.length>6);
   const count=[0,0,0];
@@ -48,14 +59,8 @@ function pageHTML(d) {
       '<section><div class="grid titles'+(tags?'':' no-tag')+'"><div>编号</div><div>'+esc(c[0])+'</div>'+(tags?'<div>'+esc(c[1])+'</div>':'')+'<div>'+esc(c[2])+'</div></div>'+entries+'</section>';
   } else details='<section class="stories'+(rows.length<4?' short':'')+'">'+entries+'</section>';
   const metrics=d.metrics?.length?'<div class="metrics">'+d.metrics.map(m=>'<div><b>'+esc(m.value)+'</b>'+esc(m.label)+'</div>').join('')+'</div>':'';
-  const refs=(d.sources||[]).map(r=>{
-    if(!r.url)return esc(r.label);
-    const u=new URL(r.url);
-    check(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password,'请使用不含凭据的网页链接');
-    return '<a href="'+esc(u.href)+'">'+esc(r.label)+'</a>';
-  }).join('　/　');
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>'+esc(d.title)+'</title><style>'+css+'</style></head><body><div class="paper">'+
-    '<header><em>ONE PAGER</em>'+(text(d.brand)?'<span>'+esc(d.brand)+'</span>':'')+'<time>'+esc(d.date)+'</time></header>'+
+    header+
     '<main><h1>'+esc(d.title)+'</h1>'+(d.focus||d.summary?'<p class="lead"><strong>'+esc(d.focus||'')+'</strong>'+esc(d.summary||'')+'</p>':'')+
     metrics+details+(d.next?'<div class="bottom"><b>'+esc(d.nextTitle||'下一步')+'　</b>'+esc(d.next)+'</div>':'')+
     '</main><footer><div class="foot"><span>'+(refs?'依据　'+refs:'')+'</span><span>'+esc(d.category||'项目简报')+'　01 / 01</span></div></footer></div></body></html>';
@@ -68,7 +73,12 @@ async function render(){
   const file=path.resolve(stem);
   const exts=['pdf','png'];
   for(const e of exts)check(!fs.existsSync(file+'.'+e),'文件已存在，请改用新文件名');
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sha-onepager-'));
+  const copy=file+'-微信配文.txt';
+  if(data.wechat!==undefined){
+    check(text(data.wechat),'微信配文应为非空文字');
+    check(!fs.existsSync(copy),'配文文件已存在，请改用新文件名');
+  }
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'onepager-'));
   const pdf=path.join(tmp,'page.pdf');
   const png=path.join(tmp,'page.png');
   let browser;
@@ -82,14 +92,15 @@ async function render(){
     const result=await page.evaluate(async()=>{
       await document.fonts.ready;
       const root=document.querySelector('.paper');
-      const rows=[...root.querySelectorAll('.item,.story')];
+      const isRelease=root.hasAttribute('data-release');
+      const rows=[...root.querySelectorAll(isRelease?'.module':'.item,.story')];
       const h=e=>e.getBoundingClientRect().height;
       const pageHeight=296.4*96/25.4;
       const fits=()=>h(root)<=pageHeight && [...root.querySelectorAll('*')].every(e=>e.scrollWidth<=e.clientWidth+2||!e.clientWidth);
       for(const flavor of ['','tight','tight dense']){
         root.className='paper '+flavor;
         if(!fits())continue;
-        if(rows.length){
+        if(rows.length&&!isRelease){
           const footer=root.querySelector('footer'),main=root.querySelector('main');
           const gap=footer.getBoundingClientRect().top-main.getBoundingClientRect().bottom;
           const spare=Math.max(0,gap-18)/rows.length;
@@ -116,7 +127,12 @@ async function render(){
     fs.mkdirSync(path.dirname(file),{recursive:true});
     fs.copyFileSync(pdf,file+'.pdf',fs.constants.COPYFILE_EXCL);
     fs.copyFileSync(png,file+'.png',fs.constants.COPYFILE_EXCL);
-    console.log(JSON.stringify({...result,pages:1,png:[b.readUInt32BE(16),b.readUInt32BE(20)],files:exts.map(e=>file+'.'+e)}));
+    const files=exts.map(e=>file+'.'+e);
+    if(data.wechat){
+      fs.writeFileSync(copy,data.wechat.trim()+'\n',{flag:'wx'});
+      files.push(copy);
+    }
+    console.log(JSON.stringify({...result,pages:1,png:[b.readUInt32BE(16),b.readUInt32BE(20)],files}));
   } finally {
     if(browser)await browser.close();
     fs.rmSync(tmp,{recursive:true,force:true});
